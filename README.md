@@ -1,47 +1,114 @@
-# NovaTech AI Sales & Customer Operations Agent
+# NovaTech AI Customer Support Agent
 
-An AI-powered customer operations and sales automation agent built using n8n and Google Gemini.
+An AI-powered customer support assistant built using **n8n, Google Gemini, and Retrieval-Augmented Generation (RAG)** for a simulated e-commerce laptop store.
+
+The assistant answers customer questions using a company knowledge base, captures customer enquiries, stores information in Google Sheets, and sends email notifications.
 
 ## Project Overview
 
-NovaTech AI Sales Agent is designed to automate customer interactions, answer product-related questions, qualify potential customers, and capture sales leads.
+Customer support teams often handle repetitive questions about product information, shipping, returns, refunds, and warranty policies.
 
-##Business Problem
+This project demonstrates how an AI-powered support assistant can automate common customer interactions while retrieving answers from a predefined knowledge base.
 
-Businesses spend significant time responding to repetitive customer queries and manually managing potential sales leads. This can result in delayed responses and missed sales opportunities.
-
-## Solution
-
-This AI agent provides automated customer assistance, collects customer requirements, classifies sales leads, and stores qualified customer information.
+NovaTech is a simulated e-commerce business created for this portfolio project.
 
 ## Key Features
 
-- AI-powered customer conversations
-- Product information assistance
-- Customer requirement collection
-- Lead qualification and priority classification
-- Google Sheets integration for lead management
-- Gmail notifications for important leads
-- Conversational memory
-- Tool integration
+- AI-powered customer support through a chat interface.
+- RAG-based responses using NovaTech's store policy documents.
+- Knowledge retrieval using vector embeddings and a vector store.
+- Customer enquiry collection.
+- Automatic customer data storage in Google Sheets.
+- Gmail notifications for customer enquiries.
+- Conversation memory for contextual interactions.
+- Fallback behaviour for questions not covered by the knowledge base.
 
-## Technologies Used
+## Technology Stack
 
-- n8n
-- Google Gemini
-- AI Agents
-- Google Sheets
-- Gmail
-- Workflow Automation
+| Technology | Purpose |
+|---|---|
+| n8n | Workflow automation |
+| Google Gemini | AI language model |
+| Google Gemini Embeddings | Text embeddings |
+| Simple Vector Store | Document storage and retrieval |
+| RAG | Knowledge-grounded responses |
+| Google Sheets | Customer enquiry storage |
+| Gmail | Email notifications |
 
-## Workflow
+## Workflow Architecture
 
-Customer Message → AI Agent → Customer Assistance → Lead Qualification → Google Sheets → Email Notification
+### 1. AI Customer Support Workflow
 
-## Project Purpose
+- Customer submits a question through the chat interface.
+- The AI Agent receives the question.
+- The retrieval tool searches the NovaTech knowledge base.
+- Relevant information is provided to the Gemini model.
+- The AI Agent generates a response.
+- Customer enquiry details are collected and stored in Google Sheets.
 
-This project demonstrates practical applications of Generative AI, AI agents, and business process automation.
+### 2. Knowledge Base and RAG Workflow
+
+- Store policy document is uploaded.
+- The document is loaded and split into smaller text chunks.
+- Gemini Embeddings converts the chunks into vector representations.
+- The vectors are stored in the Simple Vector Store.
+- When a customer asks a question, relevant document content is retrieved for the AI Agent.
+
+### 3. Gmail Notification Workflow
+
+- Customer enquiry information is processed.
+- A notification email is sent through Gmail.
+
+## Knowledge Base
+
+The NovaTech knowledge base contains simulated store policies covering:
+
+- Product information
+- Shipping and delivery
+- Returns and refunds
+- Warranty policies
+- Payment methods
+- Customer support information
+
+The assistant uses retrieved knowledge instead of inventing policy details.
+
+## Testing and Validation
+
+The project was tested with different customer queries, including:
+
+- Return policy enquiries.
+- Manufacturing defect return questions.
+- Extended warranty questions.
+- Unsupported policy questions.
+- Customer enquiry submission.
+
+Customer information was successfully stored in Google Sheets, and Gmail notifications were received during testing.
+
+## Project Structure
+
+- `NovaTech_Support_Bot.json` – Main AI customer support workflow.
+- `NovaTech_Gmail_Notification.json` – Email notification workflow.
+- `NovaTech_Store_Policies.txt` – Knowledge base document.
+
+## Project Limitations
+
+- NovaTech is a simulated e-commerce business.
+- The project does not connect to a real e-commerce order management system.
+- It does not process actual payments, refunds, or product orders.
+- AI responses depend on the available knowledge base and model behaviour.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+- Building AI agents using n8n.
+- Implementing Retrieval-Augmented Generation.
+- Working with vector embeddings and vector stores.
+- Integrating Google Gemini with automation workflows.
+- Connecting Google Sheets and Gmail.
+- Testing AI responses and handling unsupported questions.
 
 ---
 
-**Created as a portfolio project to demonstrate AI application development and workflow automation skills.**
+**Project Type:** AI Application / Automation Portfolio Project  
+**Built With:** n8n, Google Gemini, RAG, Google Sheets, Gmail
