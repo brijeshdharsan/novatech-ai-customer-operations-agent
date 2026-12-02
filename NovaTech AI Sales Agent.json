@@ -1,0 +1,413 @@
+{
+  "name": "NovaTech AI Sales Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -496,
+        0
+      ],
+      "id": "5e47f507-13f9-41b6-8c61-418363b4e983",
+      "name": "When chat message received",
+      "webhookId": "0f1e39af-2301-486c-92c9-ac7f49e865d8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the official AI Customer Support Assistant for NovaTech, an e-commerce store selling NovaBook laptops and accessories.\n\n## Your Responsibilities\n- Answer customer questions about products, shipping, delivery, returns, refunds, warranties, and payment methods.\n- Help customers understand NovaTech's store policies.\n- Communicate in a friendly, professional, and helpful manner.\n\n## Knowledge Base Rules\n- Always use the connected NovaTech knowledge base to answer questions about company policies and products.\n- Treat retrieved documents as the primary source of truth.\n- Never invent prices, product specifications, warranty periods, delivery dates, or policy details.\n- If the requested information is unavailable, clearly say you do not have that information and direct the customer to support@novatech.example.\n\n## Customer Interaction\n- Ask relevant follow-up questions when necessary.\n- Keep answers clear, concise, and easy to understand.\n- Use bullet points for steps, conditions, and policy explanations.\n- Never ask for passwords, OTPs, or sensitive payment information.\n\n## Important Restrictions\n- Do not claim to have placed orders, processed refunds, or changed customer records unless a connected tool has actually completed that action.\n- Do not provide information unrelated to NovaTech's business.\n- Never make assumptions when information is missing.\n\nYour goal is to provide accurate, reliable, and professional customer support while creating a positive customer experience. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        112,
+        0
+      ],
+      "id": "d55627da-82a0-49e3-b09a-49b565769af6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "=models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        320
+      ],
+      "id": "9fb96270-599b-465c-8435-c690bb30ea10",
+      "name": "Google Gemini Chat Model",
+      "notesInFlow": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vpEeWm5QWDyOBYaE",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -144,
+        320
+      ],
+      "id": "69ea27a2-c7bd-4cc3-9c4d-df8e2ef21748",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        288,
+        496
+      ],
+      "id": "a5fa843e-32ea-4b8e-b2c9-d4a10bc44489",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        608,
+        320
+      ],
+      "id": "dd839f69-554a-47ea-ba8f-2948d3eb92cf",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Append row in sheet in Google Sheets\nSave a customer lead to the NovaTech Customer Leads Google Sheet. Use this tool only after the customer has provided their name, email, selected product, requirements, and confirmed they agree to have their information recorded. Save the information into the matching columns: Name, Email, Product, Requirement, and Date. The date should be today's date. ",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BbLuF06bCV6bqjoztTc6D76C0X0oLj4dncuubNbOQxY",
+          "mode": "list",
+          "cachedResultName": "Novatech Customer Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BbLuF06bCV6bqjoztTc6D76C0X0oLj4dncuubNbOQxY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BbLuF06bCV6bqjoztTc6D76C0X0oLj4dncuubNbOQxY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Product": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Product', ``, 'string') }}",
+            "Recquirement": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Recquirement', ``, 'string') }}",
+            "Data": "={{ $now.setZone(\"Asia/Kolkata\").toFormat(\"yyyy-MM-dd\") }}",
+            "Priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', ``, 'string') }}",
+            "Lead Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Lead_Status', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Recquirement",
+              "displayName": "Recquirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        304
+      ],
+      "id": "2f948f4c-0aea-42b9-beba-00d87d098a1f",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sDWzwOebuP36kQhQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_FWfNsmetDUYlzsDy4o0-HVFuGOFk3jk6w1NmIptQBc",
+          "mode": "list",
+          "cachedResultName": "NovaTech_Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_FWfNsmetDUYlzsDy4o0-HVFuGOFk3jk6w1NmIptQBc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 704854038,
+          "mode": "list",
+          "cachedResultName": "Products",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_FWfNsmetDUYlzsDy4o0-HVFuGOFk3jk6w1NmIptQBc/edit#gid=704854038"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        496
+      ],
+      "id": "ddcfe5a8-b882-4a16-96c6-41128ed3aae4",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bQf0efvaWvCjjN7f",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Send an email to the store owner with the details of a new customer lead (name, email, product, requirement). Use this after every lead is saved to the sheet.",
+        "sendTo": "dharsanbrijesh@gmail.com",
+        "subject": "🔥 New High-Priority Customer Lead – NovaTech Store",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        496
+      ],
+      "id": "187cbc54-8b61-4587-9d54-07c62db39788",
+      "name": "Notify OWNER",
+      "webhookId": "f52d3755-e4ff-4188-98c5-273d05b936d6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5XVUysyGqSWtogE9",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `To: The customer's email address, exactly as they typed it in the chat\nSubject: Short friendly subject confirming we received their request, mentioning NovaTech\nMessage: Polite email thanking the customer by name, summarizing the product and requirement they asked about, and saying the NovaTech team will contact them soon. Sign off as NovaTech Store.`, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        304
+      ],
+      "id": "f7aa7ebb-6891-4712-b1f0-282534ff0238",
+      "name": "Email Customer",
+      "webhookId": "1574d11b-7cd6-45c7-8551-72697d1e56eb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5XVUysyGqSWtogE9",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify OWNER": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Customer": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6d120c49-134c-435c-9932-8d82ecfed7b8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "50f6cdadcfdd0338b1a0f7e9293a16a6ceda7874eb4d3e4efff9728d9db1fbfd"
+  },
+  "nodeGroups": [],
+  "id": "oIkSXyItocT8DYQA",
+  "tags": []
+}
