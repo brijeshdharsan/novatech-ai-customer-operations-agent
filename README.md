@@ -36,6 +36,7 @@ NovaTech is a simulated e-commerce business created for this portfolio project.
 | Gmail | Email notifications |
 
 ## Workflow Architecture
+![NovaTech AI Architecture](NovaTech_Architecture.png)
 
 ### 1. AI Customer Support Workflow
 
